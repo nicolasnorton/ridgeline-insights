@@ -1,0 +1,3 @@
+date,channel,spend_usd,clicks,leads,qualified_leads,cpql_usd,note
+2026-11-02,Google Ads (example data),120.00,80,6,3,40.00,Example data — synthetic demo row
+2026-11-03,Google Ads (example data),115.00,74,5,2,57.50,Example data — synthetic demo row

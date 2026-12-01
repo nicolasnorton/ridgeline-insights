@@ -1,0 +1,12 @@
+date,source_channel,opportunity_name,pipeline_stage,is_qualified_lead,note
+2026-11-02,Google Ads (example data),Example Lead 01,Qualified,true,Demo CRM opportunity — example data
+2026-11-02,Google Ads (example data),Example Lead 02,Booked,true,Demo CRM opportunity — example data
+2026-11-02,Google Ads (example data),Example Lead 03,Qualified,true,Demo CRM opportunity — example data
+2026-11-02,Meta (example data),Example Lead 04,Qualified,true,Demo CRM opportunity — example data
+2026-11-02,Meta (example data),Example Lead 05,Booked,true,Demo CRM opportunity — example data
+2026-11-02,Organic / GA4 demo traffic,Alex Rivera (example data),Booked,true,Demo CRM opportunity — example data
+2026-11-03,Google Ads (example data),Example Lead 06,Qualified,true,Demo CRM opportunity — example data
+2026-11-03,Google Ads (example data),Example Lead 07,Booked,true,Demo CRM opportunity — example data
+2026-11-03,Meta (example data),Example Lead 08,Qualified,true,Demo CRM opportunity — example data
+2026-11-03,Meta (example data),Example Lead 09,Qualified,true,Demo CRM opportunity — example data
+2026-11-03,Meta (example data),Example Lead 10,Booked,true,Demo CRM opportunity — example data

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fog: #f1f0ec;
+  --color-mist: #e7e5df;
+  --color-haze: #c9c9c8;
+  --color-stone: #8d8b85;
+  --color-slate: #5c5b57;
+  --color-ink: #141515;
+  --color-night: #0d0e0e;
+  --color-line: #dedcd5;
+  --color-lichen: #d6852c;
+  --color-ember: #b8661d;
+  --color-moss: #61634c;
+  --color-cream: #f4e6c4;
+
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-fog);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-fog);
+    overflow-x: clip;
+  }
+}
+
+.glass-light {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.48));
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85) inset,
+    0 18px 50px -22px rgb(20 21 21 / 0.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
