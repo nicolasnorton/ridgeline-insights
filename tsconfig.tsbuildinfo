@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/data/reportingData.ts"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/tarnmosscanvas.tsx","./src/data/reportingdata.ts"],"version":"5.8.3"}
