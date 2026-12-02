@@ -33,6 +33,11 @@
     background: var(--color-fog);
     overflow-x: clip;
   }
+
+  :focus-visible {
+    outline: 2px solid #141515;
+    outline-offset: 3px;
+  }
 }
 
 .glass-light {

@@ -91,6 +91,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f1f0ec] text-[#141515] overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#141515] focus:text-white focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
       {/* Above-the-fold Example Data & Fictional Company Notice (always visible) */}
       <div
         role="status"
@@ -125,7 +131,7 @@ export default function App() {
             </span>
           </div>
 
-          <nav className="flex items-center gap-1 sm:gap-2 text-[11px] sm:text-[12px] font-mono uppercase tracking-[0.08em] sm:tracking-[0.12em]" aria-label="Report navigation">
+          <nav className="flex items-center gap-1 sm:gap-2 text-[11px] sm:text-[12px] font-mono uppercase tracking-[0.08em] sm:tracking-[0.12em]" aria-label="Report">
             <button
               type="button"
               onClick={() => setView('report')}
@@ -180,8 +186,10 @@ export default function App() {
           >
             <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
               <img
-                src="/images/tarn-granite-bg.jpg"
+                src="/images/tarn-granite-bg.webp"
                 alt=""
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-full object-cover object-bottom opacity-95"
               />
               <div
@@ -198,18 +206,18 @@ export default function App() {
 
             {/* Centered Tarn Headline */}
             <div className="relative z-10 mx-auto max-w-[1280px] w-full px-5 md:px-10 pt-14 md:pt-20 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5c5b57]">
+              <p className="text-[12.5px] tracking-[0.04em] text-[#5c5b57] font-medium">
                 Fictional Demo • Cost per Qualified Lead (Example Data)
               </p>
-              <h1 className="mt-4 text-[clamp(2.2rem,4.9vw,3.9rem)] leading-[1.04] tracking-[-0.045em] font-normal">
+              <h1 className="mt-3 text-[clamp(2.2rem,4.9vw,3.9rem)] leading-[1.04] tracking-[-0.045em] font-normal">
                 <span className="text-[#8d8b85] font-light">Spend &amp; leads, </span>
                 <span className="text-[#141515]">clearly measured.</span>
               </h1>
               <p className="mt-4 mx-auto max-w-xl text-[14.5px] sm:text-[15.5px] text-[#5c5b57] leading-relaxed">
                 <strong>Qualified lead definition:</strong> {QUALIFIED_LEAD_DEFINITION}
               </p>
-              <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#61634c]">
-                Move cursor across the granite boulders to grow alpine moss
+              <p className="mt-2 text-[12.5px] text-[#61634c]">
+                Move your cursor over the granite boulders to grow alpine moss.
               </p>
             </div>
 
@@ -289,8 +297,8 @@ export default function App() {
             </div>
           </section>
 
-          <main className="mx-auto max-w-[1280px] px-5 md:px-10 py-12 md:py-16 space-y-12">
-            {/* Tarn 3-Column Bento with Bracketed Monospace Indices [01] [02] [03] */}
+          <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1280px] px-5 md:px-10 py-12 md:py-16 space-y-12">
+            {/* Tarn 3-Column Channel Bento */}
             <section className="space-y-5">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -313,7 +321,6 @@ export default function App() {
                     className={`${cardThemeClasses[idx % cardThemeClasses.length]} rounded-2xl p-6 flex flex-col justify-between space-y-6`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] text-[#5c5b57]">[0{idx + 1}]</span>
                       <span className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-white/70 text-[#5c5b57]">
                         {c.isExample ? 'Example data' : 'GA4 Demo'}
                       </span>
@@ -429,15 +436,18 @@ export default function App() {
                 Daily Detail Table (Example data)
               </h2>
               <table className="w-full text-left text-[13px] border-collapse min-w-[640px]">
+                <caption className="sr-only">
+                  Daily channel spend, leads, qualified leads, and cost per qualified lead (Example data)
+                </caption>
                 <thead>
                   <tr className="border-b border-[#dedcd5] text-[#8d8b85] font-mono text-[11px] uppercase">
-                    <th className="py-2.5 pr-4">Date</th>
-                    <th className="py-2.5 pr-4">Channel</th>
-                    <th className="py-2.5 pr-4">Spend (USD)</th>
-                    <th className="py-2.5 pr-4">Clicks</th>
-                    <th className="py-2.5 pr-4">Leads</th>
-                    <th className="py-2.5 pr-4">Qualified Leads</th>
-                    <th className="py-2.5">CPQL (USD)</th>
+                    <th scope="col" className="py-2.5 pr-4">Date</th>
+                    <th scope="col" className="py-2.5 pr-4">Channel</th>
+                    <th scope="col" className="py-2.5 pr-4">Spend (USD)</th>
+                    <th scope="col" className="py-2.5 pr-4">Clicks</th>
+                    <th scope="col" className="py-2.5 pr-4">Leads</th>
+                    <th scope="col" className="py-2.5 pr-4">Qualified Leads</th>
+                    <th scope="col" className="py-2.5">CPQL (USD)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -495,7 +505,7 @@ export default function App() {
         </>
       ) : (
         /* Methodology Page */
-        <main className="mx-auto max-w-[1280px] px-5 md:px-10 py-12 md:py-16">
+        <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1280px] px-5 md:px-10 py-12 md:py-16">
           <section className="space-y-8 max-w-4xl">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8d8b85]">
